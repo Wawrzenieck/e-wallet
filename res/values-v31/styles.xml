@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="WalletTheme" parent="WalletThemeBase">
+        <item name="android:windowSplashScreenBackground">#100B18</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/launcher</item>
+    </style>
+</resources>

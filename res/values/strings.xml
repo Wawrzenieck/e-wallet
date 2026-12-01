@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="capture_busy">Finish the current capture to continue.</string>
+    <string name="image_picker_missing">Couldn\'t open photos on this device.</string>
+    <string name="invalid_capture">Invalid capture option.</string>
+    <string name="file_too_large">The file is larger than 8 MB.</string>
+    <string name="csv_filename">ewallet-transactions.csv</string>
+    <string name="receipt_file_label">Receipt</string>
+    <string name="camera_missing">The camera is unavailable. You can choose a saved photo.</string>
+    <string name="camera_prepare_failed">Couldn\'t prepare the camera.</string>
+    <string name="dictation_prompt">e.g. I spent 25 Brazilian reais on groceries</string>
+    <string name="dictation_missing">Set up an Android speech recognition service to dictate entries.</string>
+    <string name="file_picker_missing">The file picker is unavailable.</string>
+    <string name="export_expired">The export expired. Try again.</string>
+    <string name="file_saved">File saved.</string>
+    <string name="file_size_limit">Select a file up to 8 MB.</string>
+    <string name="file_access_failed">Couldn\'t access the file.</string>
+    <string name="speech_empty">Couldn\'t understand what you said. Try again.</string>
+    <string name="image_access_failed">Couldn\'t access the image.</string>
+    <string name="receipt_empty">No readable text found. Try taking a photo in better light.</string>
+    <string name="receipt_failed">Couldn\'t read the receipt. Try another photo.</string>
+</resources>

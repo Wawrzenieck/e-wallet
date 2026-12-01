@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="capture_busy">Termine a captura anterior para continuar.</string>
+    <string name="image_picker_missing">Não foi possível abrir as fotos neste aparelho.</string>
+    <string name="invalid_capture">Opção de captura inválida.</string>
+    <string name="file_too_large">O arquivo excede 8 MB.</string>
+    <string name="csv_filename">ewallet-movimentacoes.csv</string>
+    <string name="receipt_file_label">Comprovante</string>
+    <string name="camera_missing">A câmera não está disponível. Você pode escolher uma foto salva.</string>
+    <string name="camera_prepare_failed">Não foi possível preparar a câmera.</string>
+    <string name="dictation_prompt">Ex.: gastei 25 reais no mercado</string>
+    <string name="dictation_missing">Configure um serviço de reconhecimento de voz no Android para ditar lançamentos.</string>
+    <string name="file_picker_missing">O seletor de arquivos não está disponível.</string>
+    <string name="export_expired">A exportação expirou. Tente novamente.</string>
+    <string name="file_saved">Arquivo salvo.</string>
+    <string name="file_size_limit">Selecione um arquivo de até 8 MB.</string>
+    <string name="file_access_failed">Não foi possível acessar o arquivo.</string>
+    <string name="speech_empty">Não consegui entender a frase. Tente de novo.</string>
+    <string name="image_access_failed">Não foi possível acessar a imagem.</string>
+    <string name="receipt_empty">Nenhum texto legível encontrado. Tente uma foto com mais luz.</string>
+    <string name="receipt_failed">Não foi possível ler o comprovante. Tente outra foto.</string>
+</resources>

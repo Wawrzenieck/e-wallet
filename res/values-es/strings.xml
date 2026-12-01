@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="capture_busy">Termina la captura actual para continuar.</string>
+    <string name="image_picker_missing">No se pudieron abrir las fotos en este dispositivo.</string>
+    <string name="invalid_capture">Opción de captura no válida.</string>
+    <string name="file_too_large">El archivo supera los 8 MB.</string>
+    <string name="csv_filename">ewallet-movimientos.csv</string>
+    <string name="receipt_file_label">Recibo</string>
+    <string name="camera_missing">La cámara no está disponible. Puedes elegir una foto guardada.</string>
+    <string name="camera_prepare_failed">No se pudo preparar la cámara.</string>
+    <string name="dictation_prompt">Ej. gasté 25 reales en el supermercado</string>
+    <string name="dictation_missing">Configura un servicio de reconocimiento de voz en Android para dictar movimientos.</string>
+    <string name="file_picker_missing">El selector de archivos no está disponible.</string>
+    <string name="export_expired">La exportación caducó. Inténtalo de nuevo.</string>
+    <string name="file_saved">Archivo guardado.</string>
+    <string name="file_size_limit">Selecciona un archivo de hasta 8 MB.</string>
+    <string name="file_access_failed">No se pudo acceder al archivo.</string>
+    <string name="speech_empty">No se entendió lo que dijiste. Inténtalo de nuevo.</string>
+    <string name="image_access_failed">No se pudo acceder a la imagen.</string>
+    <string name="receipt_empty">No se encontró texto legible. Intenta tomar una foto con mejor iluminación.</string>
+    <string name="receipt_failed">No se pudo leer el recibo. Intenta con otra foto.</string>
+</resources>

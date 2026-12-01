@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0c0a11">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>E-Wallet</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="translations.js" defer></script>
+  <script src="i18n.js" defer></script>
+  <script src="edition.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <button class="brand" type="button" data-page="home" data-accessible-name="E-Wallet, início" aria-label="E-Wallet home">
+        <span class="brand-mark" data-icon="brand"></span><span>E-Wallet</span>
+      </button>
+      <button class="icon-button settings-button" type="button" data-page="settings" data-accessible-name="Configurações" aria-label="Settings" data-icon="settings"></button>
+    </header>
+    <main id="main" tabindex="-1"></main>
+    <nav class="dock" data-accessible-name="Navegação principal" aria-label="Main navigation">
+      <button type="button" data-page="home" class="nav-button"><span data-icon="home"></span><span data-text="Início">Home</span></button>
+      <button type="button" data-page="transactions" class="nav-button"><span data-icon="list"></span><span data-text="Extrato">Transactions</span></button>
+      <button type="button" data-action="add-tx" class="dock-add" data-accessible-name="Nova movimentação" aria-label="New transaction" data-icon="plus"></button>
+      <button type="button" data-page="wallets" class="nav-button"><span data-icon="wallet"></span><span data-text="Carteiras">Wallets</span></button>
+      <button type="button" data-page="reports" class="nav-button"><span data-icon="chart"></span><span data-text="Análise">Insights</span></button>
+    </nav>
+  </div>
+  <section id="welcome" class="welcome" aria-labelledby="welcome-title" hidden></section>
+  <dialog id="sheet" aria-labelledby="dialog-title"></dialog>
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <div class="sheet-header"><h1 id="confirm-title"></h1></div>
+    <p id="confirm-message" class="dialog-copy"></p>
+    <form method="dialog" class="confirm-actions">
+      <button class="secondary" value="cancel" data-text="Cancelar" autofocus>Cancel</button>
+      <button class="danger" id="confirm-button" value="confirm" data-text="Confirmar">Confirm</button>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-atomic="true"></div>
+  <input type="file" id="chooser" hidden>
+  <noscript>E-Wallet needs JavaScript to run.</noscript>
+</body>
+</html>

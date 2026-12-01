@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="launcher_bg">#181025</color>
+    <style name="WalletThemeBase" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0C0A11</item>
+        <item name="android:statusBarColor">#0C0A11</item>
+        <item name="android:navigationBarColor">#100C18</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+        <item name="android:colorAccent">#B29AFF</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+    <style name="WalletTheme" parent="WalletThemeBase" />
+</resources>
