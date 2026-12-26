@@ -1,0 +1,66 @@
+/* Shared material. Product themes override the accent, while keeping depth and light consistent. */
+:root {
+  --glass-base: #0c0e13;
+  --glass-deep: #0d141d;
+  --glass-solid: #14202b;
+  --glass-raised: #1b2935;
+  --glass-ink: #eef4fa;
+  --glass-soft-ink: #d2dfe9;
+  --glass-muted: #a8b8c8;
+  --glass-line: #c2daef2e;
+  --glass-hairline: #c2daef1f;
+  --glass-bright-line: #e2f4ff62;
+  --glass-shadow: 0 10px 24px #02050b45;
+  --glass-float-shadow: 0 12px 34px #02050ba8;
+  --glass-inset: inset 0 1px 0 #f2faff27, inset 0 -1px 0 #b0dcff16;
+  --glass-surface: linear-gradient(155deg, #293947c2, #16212cdd 66%, #131e29f0);
+  --glass-control: linear-gradient(152deg, #2e4051ac, #1b2938c9 70%);
+  --glass-control-hover: #304859;
+  --glass-frosted-base: #192631;
+  --glass-frosted-tint: linear-gradient(152deg, #344653b5, #182530d9 60%, #263e4dbb);
+  --glass-radius-panel: 22px;
+  --glass-radius-sheet: 26px;
+  --glass-radius-pill: 999px;
+  --glass-blur: 22px;
+  --glass-speed-quick: 160ms;
+  --glass-speed-panel: 280ms;
+  --glass-ease: cubic-bezier(.2,.72,.26,1);
+  --glass-ease-spring: cubic-bezier(.18,.84,.32,1.07);
+  --glass-interpolation: ;
+  --glass-accent: #8cc8ff;
+  --glass-accent-strong: #62a8ee;
+  --glass-accent-tint: #8cc8ff1f;
+  --glass-accent-rim: #8cc8ff69;
+  --glass-accent-ink: #08202a;
+  --glass-rim: linear-gradient(140deg, #ecf8ff9e, #acddff3d 29%, #accde51a 60%, #96bfd663 86%, #e7f7ff80);
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root { --glass-interpolation: in oklab; }
+}
+
+.glass {
+  border: 1px solid var(--glass-line);
+  background: var(--glass-surface);
+  box-shadow: var(--glass-inset), var(--glass-shadow);
+}
+
+.glass-frosted {
+  border: 1px solid var(--glass-bright-line);
+  background: var(--glass-frosted-base);
+  box-shadow: var(--glass-inset), var(--glass-float-shadow);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .glass-frosted {
+    background: var(--glass-frosted-tint);
+    backdrop-filter: blur(var(--glass-blur)) saturate(130%);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .glass-frosted {
+    background: var(--glass-solid);
+    backdrop-filter: none;
+  }
+}

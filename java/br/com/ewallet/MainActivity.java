@@ -8,7 +8,6 @@ import android.content.Intent;
 import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
-import android.graphics.Color;
 import android.graphics.Matrix;
 import android.media.ExifInterface;
 import android.net.Uri;
@@ -80,7 +79,7 @@ public final class MainActivity extends Activity {
             pendingCamera = new File(new File(getCacheDir(), "receipts"), state.getString("receiptName"));
         }
         web = new WebView(this);
-        web.setBackgroundColor(Color.rgb(12, 10, 17));
+        web.setBackgroundColor(getColor(R.color.ewallet_background));
         web.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
         WebSettings settings = web.getSettings();
         settings.setJavaScriptEnabled(true);
@@ -161,7 +160,8 @@ public final class MainActivity extends Activity {
         String mime;
         switch (name) {
             case "index.html": mime = "text/html"; break;
-            case "style.css": mime = "text/css"; break;
+            case "style.css":
+            case "liquid-glass.css": mime = "text/css"; break;
             case "app.js":
             case "edition.js":
             case "i18n.js":

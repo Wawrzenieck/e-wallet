@@ -42,14 +42,14 @@ const paths = {
 };
 
 const categories = {
-  alimentacao: ["Alimentação", "food", "amber", "#be9dfc"],
-  compras: ["Compras", "bag", "violet", "#7e9ffd"],
-  transporte: ["Transporte", "car", "blue", "#74d5c1"],
-  moradia: ["Moradia", "home", "violet", "#db9fc3"],
-  lazer: ["Lazer", "music", "violet", "#6fc1ed"],
+  alimentacao: ["Alimentação", "food", "amber", "#f1cb93"],
+  compras: ["Compras", "bag", "violet", "#79debd"],
+  transporte: ["Transporte", "car", "blue", "#9ccaff"],
+  moradia: ["Moradia", "home", "violet", "#6baaa3"],
+  lazer: ["Lazer", "music", "violet", "#b6b9f0"],
   saude: ["Saúde", "heart", "rose", "#ffc28e"],
   educacao: ["Educação", "study", "blue", "#b8db92"],
-  outros: ["Outros", "wallet", "violet", "#a68ccb"],
+  outros: ["Outros", "wallet", "violet", "#a8bacb"],
   salario: ["Salário", "work", "mint", "#74d5c1"],
   vendas: ["Vendas", "bag", "mint", "#74d5c1"],
   extra: ["Renda extra", "spark", "mint", "#74d5c1"],
@@ -389,7 +389,7 @@ function expenseChart(month, compact = false) {
   const total = spent.reduce((acc, entry) => acc + entry[1], 0);
   let rotation = 0;
   const shown = compact && spent.length > 4 ? [...spent.slice(0, 3), ["__mais", spent.slice(3).reduce((acc, entry) => acc + entry[1], 0)]] : spent;
-  const chartCategory = code => categories[code] || [t("Demais categorias"), "wallet", "violet", "#efb3db"];
+  const chartCategory = code => categories[code] || [t("Demais categorias"), "wallet", "violet", "#a8bacb"];
   const stops = shown.map(([code, amount]) => {
     const from = rotation;
     rotation += amount / total * 100;
@@ -399,7 +399,7 @@ function expenseChart(month, compact = false) {
     const [label, , ,color] = chartCategory(code);
     return '<p><span class="swatch" aria-hidden="true" style="background:' + color + '"></span><span>' + t(label) + '</span><strong>' + (privacy ? "•••" : Math.round(amount / total * 100) + "%") + '</strong></p>';
   }).join("");
-  const fill = privacy ? "#493663" : 'conic-gradient(' + stops + ')';
+  const fill = privacy ? "#283b49" : 'conic-gradient(' + stops + ')';
   return '<div class="chart-content"><div class="donut" style="background:' + fill + '" aria-hidden="true"><span>' + (privacy ? "•••" : "100%") + '</span></div><div class="legend">' + legends + '</div></div>';
 }
 function homePriority() {
@@ -420,7 +420,8 @@ function homeView() {
     empty(t("Você ainda não tem movimentações"), t("Registre uma receita ou despesa para acompanhar seu saldo."), button(t("Novo lançamento"), "add-tx", "link-button", "arrow"));
   return heading(profile ? t("Olá, {name}",{name:profile.name.split(/\s+/)[0]}) : t("Visão geral"),
     monthFormatter.format(new Date()), pagePill(t("Agenda"), "agenda", "calendar")) + demoNotice() +
-    ("<section class=\"hero\" aria-label=\"" + t("Resumo financeiro") + "\"><div class=\"hero-art\"><img src=\"card-art.webp\" alt=\"\" draggable=\"false\"></div><div class=\"hero-content\">") +
+    '<section class="hero" aria-label="' + t("Resumo financeiro") + '"><div class="hero-reflection" aria-hidden="true"></div>' +
+    '<div class="hero-art"><img src="card-art.webp" alt="" draggable="false"></div><div class="hero-content">' +
     ("<div class=\"hero-top\"><span class=\"hero-label\">" + t("Saldo total") + "</span><button type=\"button\" class=\"eye\" aria-label=\"") + (privacy ? t("Mostrar valores") : t("Ocultar valores")) + '" aria-pressed="' + privacy + '" data-action="privacy">' + icon(privacy ? "eyeOff" : "eye") + '</button></div>' +
     '<strong class="big-money" id="total-balance">' + html(money(total)) + '</strong>' +
     '<span class="hero-note">' + icon("wallet") + html(walletNote) + '</span></div><div class="hero-stats">' +
@@ -597,6 +598,28 @@ function render() {
     else item.removeAttribute("aria-current");
   });
 }
+
+const fluidPointer = matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
+let reflectionFrame = 0;
+main.addEventListener("pointermove", event => {
+  if (!fluidPointer.matches || event.pointerType !== "mouse" || reflectionFrame) return;
+  const hero = event.target.closest(".hero");
+  if (!hero) return;
+  reflectionFrame = requestAnimationFrame(() => {
+    reflectionFrame = 0;
+    if (!hero.isConnected || !hero.matches(":hover")) return;
+    const bounds = hero.getBoundingClientRect();
+    hero.style.setProperty("--light-x", (event.clientX - bounds.left) + "px");
+    hero.style.setProperty("--light-y", (event.clientY - bounds.top) + "px");
+  });
+});
+main.addEventListener("pointerout", event => {
+  const hero = event.target.closest(".hero");
+  if (hero && !hero.contains(event.relatedTarget)) {
+    hero.style.removeProperty("--light-x");
+    hero.style.removeProperty("--light-y");
+  }
+});
 function languageEditor() {
   openSheet(t("Idioma"), form("language",
     '<p class="dialog-copy">' + t("Escolha em qual idioma o E-Wallet aparece.") + '</p>' +
